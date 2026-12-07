@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>{{ title }}</h1>
+    {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+        {{ form_widget(form) }}
+        <button class="btn btn-green">Сохранить</button>
+        <a href="{{ path('book_index') }}" class="btn btn-gray">Назад</a>
+    {{ form_end(form) }}
+{% endblock %}

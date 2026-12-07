@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Библиотека{% endblock %}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            color: #222;
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+        .box {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background: #eee;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 4px;
+            margin-bottom: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        label {
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 8px 14px;
+            background: #2b6cb0;
+            color: #fff;
+            text-decoration: none;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .btn-green { background: #2f855a; }
+        .btn-red { background: #c53030; }
+        .btn-gray { background: #718096; }
+        .alert {
+            padding: 10px 15px;
+            border: 1px solid #b2f5ea;
+            background: #e6fffa;
+            margin-bottom: 15px;
+            border-radius: 4px;
+        }
+        ul li {
+            color: #c53030;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert">{{ message }}</div>
+        {% endfor %}
+    {% endfor %}
+
+    <div class="box">
+        {% block body %}{% endblock %}
+    </div>
+</body>
+</html>

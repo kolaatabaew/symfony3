@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>Каталог книг</h1>
+    <a href="{{ path('book_new') }}" class="btn">+ Добавить книгу</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Обложка</th>
+                <th>Название</th>
+                <th>Автор</th>
+                <th>Жанр</th>
+                <th>Год / Стр.</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for book in books %}
+            <tr>
+                <td>
+                    {% if book.coverFilename %}
+                        <img src="{{ asset('uploads/covers/' ~ book.coverFilename) }}" width="60">
+                    {% else %}
+                        Нет фото
+                    {% endif %}
+                </td>
+                <td>{{ book.title }}</td>
+                <td>{{ book.author.fullName }}</td>
+                <td>{{ book.genre.name }}</td>
+                <td>{{ book.publishYear }} г. ({{ book.pages }} стр.)</td>
+                <td>
+                    <a href="{{ path('book_edit', {'id': book.id}) }}" class="btn btn-gray">Изменить</a>
+                    <form method="post" action="{{ path('book_delete', {'id': book.id}) }}" style="display:inline;" onsubmit="return confirm('Удалить?');">
+                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ book.id) }}">
+                        <button class="btn btn-red">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="6">Книг пока нет.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
