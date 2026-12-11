@@ -1,10 +1,16 @@
+{# наследуем общий каркас страницы из base.html.twig #}
 {% extends 'base.html.twig' %}
 
 {% block body %}
+    {# выводим переменную title, переданную из методов new() или edit() контроллера BookController #}
     <h1>{{ title }}</h1>
+    {# form_start открывает тег <form> с методом POST, novalidate отключает встроенную проверку браузера, чтобы сработал валидатор Symfony #}
     {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+        {# form_widget рендерит все поля из класса BookType (label, input, select) и выводит ошибки валидации под ними #}
         {{ form_widget(form) }}
         <button class="btn btn-green">Сохранить</button>
+        {# path('book_index') строит ссылку обратно на главную страницу по имени маршрута из контроллера #}
         <a href="{{ path('book_index') }}" class="btn btn-gray">Назад</a>
+    {# form_end закрывает тег </form> и автоматически добавляет скрытое поле с CSRF-токеном защиты #}
     {{ form_end(form) }}
 {% endblock %}

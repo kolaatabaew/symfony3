@@ -1,7 +1,9 @@
+{# наследуем общий каркас страницы из base.html.twig #}
 {% extends 'base.html.twig' %}
 
 {% block body %}
     <h1>Каталог книг</h1>
+    {# path('book_new') сам строит URL по имени маршрута из атрибута Route в BookController #}
     <a href="{{ path('book_new') }}" class="btn">+ Добавить книгу</a>
 
     <table>
@@ -16,27 +18,33 @@
             </tr>
         </thead>
         <tbody>
+        {# перебираем массив books, который передали из метода index() в BookController #}
         {% for book in books %}
             <tr>
                 <td>
                     {% if book.coverFilename %}
+                        {# asset формирует публичный URL до файла в папке public, тильда (~) склеивает строки #}
                         <img src="{{ asset('uploads/covers/' ~ book.coverFilename) }}" width="60">
                     {% else %}
                         Нет фото
                     {% endif %}
                 </td>
+                {# Twig сам дергает геттеры сущности Book (getTitle, getAuthor, getGenre и т.д.) #}
                 <td>{{ book.title }}</td>
                 <td>{{ book.author.fullName }}</td>
                 <td>{{ book.genre.name }}</td>
                 <td>{{ book.publishYear }} г. ({{ book.pages }} стр.)</td>
                 <td>
+                    {# передаем id книги в маршрут book_edit, чтобы контроллер нашел ее в БД через MapEntity #}
                     <a href="{{ path('book_edit', {'id': book.id}) }}" class="btn btn-gray">Изменить</a>
                     <form method="post" action="{{ path('book_delete', {'id': book.id}) }}" style="display:inline;" onsubmit="return confirm('Удалить?');">
+                        {# csrf_token генерит одноразовый защитный ключ, который проверит isCsrfTokenValid в BookController #}
                         <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ book.id) }}">
                         <button class="btn btn-red">Удалить</button>
                     </form>
                 </td>
             </tr>
+        {# сработает, если массив books пришел пустым #}
         {% else %}
             <tr><td colspan="6">Книг пока нет.</td></tr>
         {% endfor %}

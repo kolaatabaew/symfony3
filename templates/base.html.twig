@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+    {# block title — место для заголовка вкладки, дочерние шаблоны могут его перезаписать #}
     <title>{% block title %}Библиотека{% endblock %}</title>
     <style>
         body {
@@ -72,6 +73,7 @@
     </style>
 </head>
 <body>
+    {# app.flashes забирает из сессии одноразовые сообщения, которые мы кидали через addFlash в BookController #}
     {% for label, messages in app.flashes %}
         {% for message in messages %}
             <div class="alert">{{ message }}</div>
@@ -79,6 +81,7 @@
     {% endfor %}
 
     <div class="box">
+        {# сюда подставляется содержимое блока body из index.html.twig или form.html.twig #}
         {% block body %}{% endblock %}
     </div>
 </body>
